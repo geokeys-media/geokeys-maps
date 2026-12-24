@@ -1,6 +1,5 @@
 # Private: never publish
 tools/blocklist.local.txt
-CONTRACT.md
 .env
 .env.*
 *.env

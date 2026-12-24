@@ -35,6 +35,9 @@ FAKE_SECRETS = {
     "Resend": "re" + "_" + R[:8] + "_" + R[:24],
     "Private key": "-----BEGIN " + "RSA PRIVATE KEY-----",
     "Private key, plain": "-----BEGIN " + "PRIVATE KEY-----",
+    "Key without quotes": "API_" + "KEY=" + R[:24],
+    "Password in YAML": "pass" + "word: " + R[:24],
+    "Bearer token": "Authorization: Bea" + "rer " + R[:32],
     "Password in code": "pass" + "word = '" + R[:24] + "'",
 }
 FAKE_EMAIL = "someone" + "@" + "realplace.co.za"
@@ -137,6 +140,10 @@ class CheckTest(unittest.TestCase):
                 self.caught("home-path")
 
     # ---- blocklist ----
+    def test_home_path_in_json(self):
+        self.write("a.json", '{"p": "' + FAKE_HOME.replace("/", "\\/") + '"}')
+        self.caught("home-path")
+
     def test_blocklist(self):
         self.write("tools/blocklist.local.txt", "# private\n\nZebra Quartz\n")
         for text in ("for Zebra Quartz", "zebra-quartz", "ZEBRA_QUARTZ_final", "ZebraQuartz"):

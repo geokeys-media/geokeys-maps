@@ -69,7 +69,7 @@ The letters are from Bebas Neue by Dharma Type, under the SIL Open Font License.
 ## Be kind to the free servers
 
 - **Place search** uses Nominatim, run by the OpenStreetMap Foundation. Its [rules](https://operations.osmfoundation.org/policies/nominatim/) allow at most 1 search a second for all users of an app together. Bulk searching is discouraged, and autocomplete and scraping are forbidden. Do not type private information into a search. This tool spaces its searches and remembers the answers for 30 days. If you build it into something with many users, run your own search server and set it with `--nominatim`.
-- **Map data** comes from the Overpass server run by [Private.coffee](https://overpass.private.coffee/). If that is busy, the tool tries [dresel.systems](https://ovp.dresel.systems/), which covers most places. Both are free. Downloads are remembered for 14 days.
+- **Map data** comes from the Overpass server run by [Private.coffee](https://overpass.private.coffee/). If that is busy, the tool tries [dresel.systems](https://ovp.dresel.systems/), which covers most of the world. A few border areas and small islands have no second server, so there the tool asks you to try again later. Both are free. Downloads are remembered for 14 days.
 - The best known Overpass server, overpass-api.de, strongly discourages use by apps, so this tool leaves it alone.
 
 ## If something goes wrong

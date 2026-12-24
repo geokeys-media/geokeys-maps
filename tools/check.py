@@ -74,11 +74,15 @@ SECRETS = [
     ("private key", r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----"),
     ("password or key in code", r"(?i)(?:api[_-]?key|secret|token|passw(?:or)?d)[\"']?\s*[:=]\s*"
                                 r"[\"'](?=[^\"'\s]*[0-9])[A-Za-z0-9_+/=.\-]{20,}[\"']"),
+    ("key without quotes", r"(?i)\b[a-z0-9_]*(?:api[_-]?key|secret|token|password|passwd)\s*[:=]\s*"
+                           r"(?=[A-Za-z_+/=\-]*[0-9])[A-Za-z0-9_+/=\-]{16,}(?![\w(.\[])"),
+    ("bearer token", r"(?i)\bbearer\s+(?=[A-Za-z._~+/=\-]*[0-9])[A-Za-z0-9._~+/=\-]{20,}"),
 ]
 SECRETS = [(name, re.compile(rx)) for name, rx in SECRETS]
 
 HOME = re.compile(
     r"(?<![\w.\-])/(?:Users|home)/(?P<a>[A-Za-z0-9._\-]+)"
+    r"|\\/(?:Users|home)\\/(?P<f>[A-Za-z0-9._\-]+)"
     r"|(?i:%2F(?:Users|home)%2F)(?P<b>[A-Za-z0-9._\-]+)"
     r"|(?i:\b[A-Z]:[\\/]+Users[\\/]+)(?P<c>[A-Za-z0-9._\-]+)"
     r"|(?<![\w])-Users-(?P<d>[A-Za-z0-9._]+)-"

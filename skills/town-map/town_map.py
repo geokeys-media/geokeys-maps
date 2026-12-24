@@ -46,6 +46,17 @@ MIRROR_BOXES = [
     ("api-as", (6, 61, 41, 88)), ("api-as", (20, 88, 41, 145.5)), ("api-as", (-8, 92, 20, 125)),
     ("api-na", (33, -125, 70, -52)), ("api-na", (24, -106, 33, -79)),
     ("api-sa", (-56, -80, 6, -34)), ("api-oc", (-48, 112, -12, 179)),
+    # Southern and eastern Europe, Turkey, Iceland, Madeira
+    ("api", (36.05, -9.6, 37.6, -1.5)), ("api", (34.6, 14, 37.6, 26.5)), ("api", (36, 27, 42, 35.5)),
+    ("api", (45, 26, 71, 40)), ("api", (62.5, -25, 67.5, -13)),
+    ("api", (32.3, -17.5, 33.3, -16)),
+    # The Middle East, central Asia, Siberia, Bali
+    ("api-as", (13, 45, 37, 61)), ("api-as", (29.6, 35.1, 33, 45)), ("api-as", (16.5, 38.8, 29.6, 45)),
+    ("api-as", (41, 61, 71, 88)), ("api-as", (41, 88, 71, 179)), ("api-as", (-10.5, 105, -8, 119)),
+    # Mexico, central America, the big Caribbean islands, Mauritius
+    ("api-na", (18.5, -106, 24, -93)), ("api-na", (18.8, -91, 22, -86.5)),
+    ("api-ca", (7.3, -91.4, 15.9, -77.9)), ("api-ca", (17.2, -85, 23.4, -68.4)),
+    ("api-af", (-21.5, 55, -19, 64)),
 ]
 
 KM_PER_DEG = math.pi * 6371.0088 / 180
@@ -990,7 +1001,7 @@ def read_input(path):
                 f["properties"]["layer"], f["properties"]["kind"], f["geometry"]["type"]
                 # Lists become pairs again, so line ends can be compared.
                 f["geometry"]["coordinates"] = pairs(f["geometry"]["coordinates"])
-            return features, dict(data["town_map"]), None
+            return features, check_meta(dict(data["town_map"])), None
         if "elements" in data:
             check_reply(data)
             meta = next((dict(el["tags"]) for el in data["elements"] if el.get("type") == "town_map"), {})
@@ -1003,16 +1014,37 @@ def read_input(path):
                              if el.get("type") == "relation"
                              and el.get("tags", {}).get("boundary") == "administrative"), None)
             features, broken = to_features(data, relation, meta.get("buildings") != "no")
-            return features, meta, broken
-    except (KeyError, TypeError, ValueError, AttributeError):
+            return features, check_meta(meta), broken
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError, RecursionError):
         raise MapError("%s is damaged or was made by something else." % path)
     raise MapError("%s has no map data from this tool. Use the .geojson it saved, or the raw JSON "
                    "from the --print-query steps." % path)
 
 
+def number(value):
+    """A real, finite number, or ValueError. true, "3" and NaN are not numbers here."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError("not a number")
+    return float(value)
+
+
+def check_meta(meta):
+    for key in ("lat", "lon", "radius"):
+        if key in meta:
+            meta[key] = number(meta[key])
+    if "box" in meta:
+        if not isinstance(meta["box"], (list, tuple)) or len(meta["box"]) != 4:
+            raise ValueError("bad box")
+        meta["box"] = [number(v) for v in meta["box"]]
+    for key in ("title", "subtitle"):
+        if key in meta and not isinstance(meta[key], str):
+            raise ValueError("bad text")
+    return meta
+
+
 def pairs(value):
     if value and isinstance(value[0], (int, float)):
-        return (value[0], value[1])
+        return (number(value[0]), number(value[1]))
     return [pairs(v) for v in value]
 
 
@@ -1140,7 +1172,12 @@ def run(argv=None):
         features, broken = to_features(data, meta.get("relation"), buildings)
         meta["box"] = list(map_box(meta["lat"], meta["lon"], meta["radius"]))
 
-    svg, notes = render(features, meta, args.theme, args.size)
+    try:
+        svg, notes = render(features, meta, args.theme, args.size)
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        if not args.input:
+            raise
+        raise MapError("%s is damaged or was made by something else." % args.input)
     out = Path(args.out) if args.out else Path(slug(meta["title"]) + (
         "-story" if args.size == "story" else "") + ".svg")
     if out.suffix.lower() != ".svg":

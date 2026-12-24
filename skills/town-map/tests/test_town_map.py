@@ -275,5 +275,38 @@ class Services(unittest.TestCase):
         self.assertRegex(tm.USER_AGENT, r"^geokeys-town-map/[\d.]+$")
 
 
+class DamagedInput(unittest.TestCase):
+    """A damaged file gives a plain message, never a traceback."""
+
+    def read(self, **changes):
+        meta = {"title": "A", "lat": -30.0, "lon": 20.0, "radius": 1.0, "box": [-31, 19, -29, 21]}
+        meta.update(changes.pop("meta", {}))
+        feature = {"type": "Feature", "properties": {"layer": "road", "kind": "minor"},
+                   "geometry": {"type": "LineString", "coordinates": changes.get("line", [[20, -30], [20.001, -30]])}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "a.geojson"
+            path.write_text(json.dumps({"type": "FeatureCollection", "town_map": meta, "features": [feature]}))
+            return tm.read_input(str(path))
+
+    def test_good_file(self):
+        self.assertEqual(self.read()[1]["lat"], -30.0)
+
+    def test_bad_files(self):
+        nan = float("nan")
+        for bad in ({"meta": {"lat": "here"}}, {"meta": {"radius": None}}, {"meta": {"lon": nan}},
+                    {"meta": {"box": [1, 2]}}, {"meta": {"title": 5}}, {"line": [[20, nan], [20, -30]]},
+                    {"line": [["x", 1], [2, 3]]}, {"line": [[20], [21]]}, {"line": 7}):
+            with self.subTest(bad), self.assertRaises(tm.MapError):
+                self.read(**bad)
+
+
+class Servers(unittest.TestCase):
+    def test_backup_by_place(self):
+        for lat, lon, name in ((-31.6, 28.8, "api-af"), (41.0, 28.95, "api"), (25.2, 55.27, "api-as"),
+                               (18.0, -76.8, "api-ca"), (37.39, -5.99, "api"), (55.75, 37.6, "api")):
+            urls = tm.overpass_servers({"lat": lat, "lon": lon, "radius": 3.0}, None)
+            self.assertIn("/%s/" % name, urls[-1])
+
+
 if __name__ == "__main__":
     unittest.main()
