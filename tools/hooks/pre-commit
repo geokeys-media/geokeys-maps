@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops a commit if the safety check finds a problem.
+# Turn on with:  git config core.hooksPath tools/hooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 tools/check.py || exit 1
+if command -v gitleaks >/dev/null 2>&1; then
+    gitleaks git --staged --redact --no-banner . || exit 1
+else
+    echo "note: gitleaks is not installed, so only tools/check.py ran"
+fi

@@ -1,0 +1,9 @@
+year,gdp_old_base_2015_r_billion,gdp_rebased_base_2022_r_billion,difference_r_billion,difference_pct,source_note
+2018,5363.2,5550.9,187.7,3.5,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2019,5625.2,5842.0,216.8,3.9,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2020,5562.8,5800.6,237.8,4.3,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2021,6206.8,6474.2,267.4,4.3,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2022,6666.6,6990.4,323.8,4.9,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2023,7037.7,7361.3,323.6,4.6,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2024,7352.4,7704.2,351.8,4.8,"old: Stats SA P0441.2 (18 Sep 2025), base 2015; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"
+2025,7642,8043.8,402,5.3,"old: SARB note (Dec 2026) Table 1, rounded to R1 billion; rebased: World Bank WDI NY.GDP.MKTP.CN (updated 16 Dec 2026), base 2022"

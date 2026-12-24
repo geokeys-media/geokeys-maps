@@ -1,0 +1,55 @@
+province,sex,rank,name,confirmed_in_news_reports
+Western Cape,girls,1,Yamihle,yes
+Western Cape,girls,2,Ithalam,no
+Western Cape,girls,3,Iyana,no
+Western Cape,boys,1,Elijah,yes
+Western Cape,boys,2,Noah,no
+Western Cape,boys,3,Ithalam,no
+Eastern Cape,girls,1,Ithalam,yes
+Eastern Cape,girls,2,Yamihle,no
+Eastern Cape,girls,3,Imolathile,no
+Eastern Cape,boys,1,Lundanele,yes
+Eastern Cape,boys,2,Ithalam,no
+Eastern Cape,boys,3,Kungentando,no
+Northern Cape,girls,1,Onalerona,yes
+Northern Cape,girls,2,Remoratile,no
+Northern Cape,girls,3,Warona,no
+Northern Cape,boys,1,Leano,yes
+Northern Cape,boys,2,Lethabo,no
+Northern Cape,boys,3,Junior,no
+Free State,girls,1,Onalerona,yes
+Free State,girls,2,Lethabo,no
+Free State,girls,3,Lesedi,no
+Free State,boys,1,Lethabo,yes
+Free State,boys,2,Letlotlo,no
+Free State,boys,3,Amohelang,no
+KwaZulu-Natal,girls,1,Lisakhanya,yes
+KwaZulu-Natal,girls,2,Zanokuhle,no
+KwaZulu-Natal,girls,3,Luzelwande,no
+KwaZulu-Natal,boys,1,Owenkosi,yes
+KwaZulu-Natal,boys,2,Lubanzi,no
+KwaZulu-Natal,boys,3,Luzelwande,no
+North West,girls,1,Remoratile,yes
+North West,girls,2,Warona,no
+North West,girls,3,Onalerona,no
+North West,boys,1,Lethabo,yes
+North West,boys,2,Leano,no
+North West,boys,3,Remoratile,no
+Gauteng,girls,1,Onalerona,yes
+Gauteng,girls,2,Lesedi,no
+Gauteng,girls,3,Melokuhle,no
+Gauteng,boys,1,Lethabo,yes
+Gauteng,boys,2,Leano,no
+Gauteng,boys,3,Lesedi,no
+Mpumalanga,girls,1,Zanokuhle,yes
+Mpumalanga,girls,2,Amahle,no
+Mpumalanga,girls,3,Melokuhle,no
+Mpumalanga,boys,1,Nkazimulo,yes
+Mpumalanga,boys,2,Langelihle,no
+Mpumalanga,boys,3,Blessing,no
+Limpopo,girls,1,Onthatile,yes
+Limpopo,girls,2,Lethabo,no
+Limpopo,girls,3,Relebogile,no
+Limpopo,boys,1,Ofentse,yes
+Limpopo,boys,2,Blessing,no
+Limpopo,boys,3,Lethabo,no

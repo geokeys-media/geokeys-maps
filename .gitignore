@@ -1,0 +1,36 @@
+# Private: never publish
+tools/blocklist.local.txt
+CONTRACT.md
+.env
+.env.*
+*.env
+*.pem
+*.key
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Scratch and raw source files
+tmp/
+raw/
+*.log
+*.pdf
+*.zip
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" font-family="'Bebas Neue','Arial Narrow','Avenir Next Condensed','Roboto Condensed','Liberation Sans Narrow',Impact,sans-serif-condensed,sans-serif">
+<title>Line chart. Real GDP per person rose to R122 224 in 2013 and was R113 021 in 2025.</title>
+<rect x="0.0" y="0.0" width="1080.0" height="1350.0" fill="#fbf8f0"/>
+<rect x="60.0" y="56.0" width="487.3" height="74.2" fill="#000"/><text x="74.0" y="118.3" font-size="70" font-weight="700" fill="#fff" text-anchor="start" textLength="459.3">THE POT GREW.</text>
+<rect x="60.0" y="136.0" width="656.2" height="74.2" fill="#000"/><text x="74.0" y="198.3" font-size="70" font-weight="700" fill="#fff" text-anchor="start" textLength="628.2">YOUR SLICE SHRANK.</text>
+<text x="60.0" y="250.0" font-size="29" font-weight="400" fill="#55524a" text-anchor="start" textLength="776.1">South Africa&#x27;s GDP divided by every person, with inflation taken out.</text>
+<text x="60.0" y="286.0" font-size="29" font-weight="400" fill="#55524a" text-anchor="start" textLength="610.8">The slice peaked in 2013. By 2025 it was 7.5% smaller.</text>
+<line x1="150.0" y1="1180.0" x2="1010.0" y2="1180.0" stroke="#ddd7c8" stroke-width="2"/>
+<text x="136.0" y="1189.0" font-size="25" font-weight="400" fill="#55524a" text-anchor="end" textLength="77.5">R90 000</text>
+<line x1="150.0" y1="982.5" x2="1010.0" y2="982.5" stroke="#ddd7c8" stroke-width="2"/>
+<text x="136.0" y="991.5" font-size="25" font-weight="400" fill="#55524a" text-anchor="end" textLength="88.9">R100 000</text>
+<line x1="150.0" y1="785.0" x2="1010.0" y2="785.0" stroke="#ddd7c8" stroke-width="2"/>
+<text x="136.0" y="794.0" font-size="25" font-weight="400" fill="#55524a" text-anchor="end" textLength="88.9">R110 000</text>
+<line x1="150.0" y1="587.5" x2="1010.0" y2="587.5" stroke="#ddd7c8" stroke-width="2"/>
+<text x="136.0" y="596.5" font-size="25" font-weight="400" fill="#55524a" text-anchor="end" textLength="88.9">R120 000</text>
+<line x1="150.0" y1="390.0" x2="1010.0" y2="390.0" stroke="#ddd7c8" stroke-width="2"/>
+<text x="136.0" y="399.0" font-size="25" font-weight="400" fill="#55524a" text-anchor="end" textLength="88.9">R130 000</text>
+<text x="150.0" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2002</text>
+<text x="262.2" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2005</text>
+<text x="449.1" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2010</text>
+<text x="636.1" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2015</text>
+<text x="823.0" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2020</text>
+<text x="1010.0" y="1220.0" font-size="27" font-weight="400" fill="#55524a" text-anchor="middle" textLength="49.2">2025</text>
+<polyline fill="none" stroke="#1557b0" stroke-width="8" stroke-linejoin="round" points="150.0,1005.0 187.4,966.1 224.8,897.3 262.2,813.8 299.6,721.2 337.0,631.3 374.3,590.2 411.7,659.3 449.1,622.6 486.5,584.2 523.9,565.4 561.3,543.6 598.7,548.2 636.1,552.7 673.5,569.4 710.9,574.2 748.3,571.5 785.7,604.3 823.0,793.4 860.4,715.5 897.8,689.8 935.2,702.3 972.6,719.1 1010.0,725.3"/>
+<circle cx="150.0" cy="1005.0" r="11" fill="#c2186b" stroke="#fbf8f0" stroke-width="3"/>
+<rect x="150.0" y="1033.0" width="198.0" height="36.0" fill="#000"/><text x="156.8" y="1063.2" font-size="34" font-weight="700" fill="#fff" text-anchor="start" textLength="184.4">2002: R98 862</text>
+<circle cx="561.3" cy="543.6" r="11" fill="#c2186b" stroke="#fbf8f0" stroke-width="3"/>
+<rect x="454.5" y="467.6" width="213.6" height="36.0" fill="#000"/><text x="461.3" y="497.8" font-size="34" font-weight="700" fill="#fff" text-anchor="start" textLength="200.0">2013: R122 224</text>
+<circle cx="823.0" cy="793.4" r="11" fill="#c2186b" stroke="#fbf8f0" stroke-width="3"/>
+<rect x="716.3" y="821.4" width="213.6" height="36.0" fill="#000"/><text x="723.1" y="851.7" font-size="34" font-weight="700" fill="#fff" text-anchor="start" textLength="200.0">2020: R109 575</text>
+<circle cx="1010.0" cy="725.3" r="11" fill="#c2186b" stroke="#fbf8f0" stroke-width="3"/>
+<rect x="810.4" y="621.3" width="213.6" height="36.0" fill="#000"/><text x="817.2" y="651.6" font-size="34" font-weight="700" fill="#fff" text-anchor="start" textLength="200.0">2025: R113 021</text>
+<text x="60.0" y="1292.0" font-size="22" font-weight="400" fill="#55524a" text-anchor="start" textLength="800.1">The scale starts at R90 000, not 0, so the dips look steeper than they are. Constant 2022 rand.</text>
+<text x="60.0" y="1320.0" font-size="22" font-weight="400" fill="#55524a" text-anchor="start" textLength="873.5">GeoKeys&#x27; own processing. Source: World Bank WDI (16 Dec 2026), Stats SA population (P0302, 2025).</text>
+</svg>
