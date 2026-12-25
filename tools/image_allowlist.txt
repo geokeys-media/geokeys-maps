@@ -2,3 +2,4 @@
 # 1 path per line, from the top of the repo. * works as a wildcard.
 # SVG files don't need to be listed.
 # Only add a picture we made ourselves, with no club crest, logo or photo in it.
+maps/south-africa/*.png

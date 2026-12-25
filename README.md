@@ -16,6 +16,8 @@ python3 skills/town-map/town_map.py "Your town, Your country"
 
 You need Python 3.9 or newer, and nothing else. No account and no key. [Full guide](skills/town-map/README.md), including how to do it with Claude or ChatGPT.
 
+**In a hurry?** We already made [20 South African towns](maps/south-africa/README.md), at least 1 in every province. Save the picture and post it.
+
 ## The data behind the videos
 
 | Video | What you get |
