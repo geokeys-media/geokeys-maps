@@ -37,7 +37,7 @@ python3 town_map.py "Mthatha, South Africa" --out mthatha.svg
 | `--buildings yes` | draw buildings up to a 4 km radius. They are automatic at 2 km or less |
 | `--input FILE` | redraw a saved file, no internet needed |
 
-To change the theme, size or title, redraw with `--input town.geojson`. Do not download again. A smaller radius also works from the saved file. A bigger one needs a new download.
+To change the theme, size or title, redraw with `--input town.geojson`. Do not download again. The saved file remembers the theme and size of the first poster, so only add what changes. A smaller radius also works from the saved file. A bigger one needs a new download.
 
 ## If there is no internet
 

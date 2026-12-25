@@ -10,9 +10,15 @@ You keep asking where we get our maps and data. This is where. It's free.
 
 ## Make a map of your town
 
+1. Press the **Code** button at the top, then **Download ZIP**. Unzip it.
+2. Open a terminal in the unzipped folder.
+3. Run this with your own town:
+
 ```bash
 python3 skills/town-map/town_map.py "Your town, Your country"
 ```
+
+On Windows, type `py` instead of `python3`. You get a poster as an SVG file, which opens in any web browser.
 
 You need Python 3.9 or newer, and nothing else. No account and no key. [Full guide](skills/town-map/README.md), including how to do it with Claude or ChatGPT.
 
@@ -32,7 +38,7 @@ We're adding more videos. Want a specific one? Open an issue and tell us which.
 
 ## Never used GitHub?
 
-Press the green **Code** button at the top, then **Download ZIP**. Open the folder of the video you like. The `.csv` files open in Excel and Google Sheets, or you can drop them into Claude or ChatGPT.
+You don't need Python to use the data. Press the **Code** button at the top, then **Download ZIP**, and unzip it. Open the folder of the video you like. The `.csv` files open in Excel and Google Sheets, or you can drop them into Claude or ChatGPT.
 
 ## Show us your map
 

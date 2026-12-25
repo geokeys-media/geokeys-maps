@@ -1049,7 +1049,7 @@ def pairs(value):
 
 
 def to_geojson(features, meta):
-    keep = {k: meta[k] for k in ("title", "subtitle", "lat", "lon", "radius", "box") if k in meta}
+    keep = {k: meta[k] for k in ("title", "subtitle", "lat", "lon", "radius", "box", "theme", "size") if k in meta}
     return json.dumps({
         "type": "FeatureCollection",
         "attribution": "© OpenStreetMap contributors",
@@ -1102,8 +1102,9 @@ def parse_args(argv):
     p.add_argument("--lon", type=float, help="centre longitude (skips the place search)")
     p.add_argument("--title", help="big text on the poster")
     p.add_argument("--subtitle", help="small text under the title")
-    p.add_argument("--theme", choices=sorted(THEMES), default="veld")
-    p.add_argument("--size", choices=sorted(SIZES), default="post",
+    p.add_argument("--theme", choices=sorted(THEMES),
+                   help="colours: veld if you do not choose, or the saved ones with --input")
+    p.add_argument("--size", choices=sorted(SIZES),
                    help="post is 1080x1350, story is 1080x1920")
     p.add_argument("--buildings", choices=("auto", "yes", "no"), default="auto",
                    help="auto draws buildings when the radius is 2 km or less")
@@ -1172,6 +1173,12 @@ def run(argv=None):
         features, broken = to_features(data, meta.get("relation"), buildings)
         meta["box"] = list(map_box(meta["lat"], meta["lon"], meta["radius"]))
 
+    # A saved map remembers its look. Anything typed in the command wins.
+    if args.theme is None:
+        args.theme = meta["theme"] if meta.get("theme") in list(THEMES) else "veld"
+    if args.size is None:
+        args.size = meta["size"] if meta.get("size") in list(SIZES) else "post"
+    meta.update(theme=args.theme, size=args.size)
     try:
         svg, notes = render(features, meta, args.theme, args.size)
     except (KeyError, IndexError, TypeError, ValueError, AttributeError):

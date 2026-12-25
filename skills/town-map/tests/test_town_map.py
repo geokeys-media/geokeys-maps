@@ -300,6 +300,28 @@ class DamagedInput(unittest.TestCase):
                 self.read(**bad)
 
 
+class SavedLook(unittest.TestCase):
+    def draw(self, folder, saved, *args):
+        meta = {"title": "A", "lat": -30.0, "lon": 20.0, "radius": 1.0, "box": [-31, 19, -29, 21]}
+        meta.update(saved)
+        path, out = Path(folder) / "a.geojson", Path(folder) / "b.svg"
+        path.write_text(json.dumps({"type": "FeatureCollection", "town_map": meta, "features": []}))
+        with mock.patch.object(tm, "render", return_value=("<svg/>", [])) as render, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(tm.run(["--input", str(path), "--out", str(out), *args]), 0)
+        return render.call_args[0][2:4]
+
+    def test_saved_theme_and_size(self):
+        with tempfile.TemporaryDirectory() as folder:
+            look = {"theme": "lagoon", "size": "story"}
+            self.assertEqual(self.draw(folder, look), ("lagoon", "story"))
+            self.assertEqual(self.draw(folder, look, "--theme", "jacaranda", "--size", "post"), ("jacaranda", "post"))
+            self.assertEqual(self.draw(folder, {}), ("veld", "post"))
+            self.assertEqual(self.draw(folder, {"theme": ["x"], "size": 3}), ("veld", "post"))
+        kept = json.loads(tm.to_geojson([], {"theme": "lagoon", "size": "story"}))["town_map"]
+        self.assertEqual(kept, {"theme": "lagoon", "size": "story"})
+
+
 class Servers(unittest.TestCase):
     def test_backup_by_place(self):
         for lat, lon, name in ((-31.6, 28.8, "api-af"), (41.0, 28.95, "api"), (25.2, 55.27, "api-as"),
