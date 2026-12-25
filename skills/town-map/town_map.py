@@ -31,7 +31,7 @@ from html import escape
 from pathlib import Path
 
 VERSION = "1.0"
-USER_AGENT = "geokeys-town-map/" + VERSION
+USER_AGENT = "geokeys-town-map/%s (+https://github.com/geokeys-media/geokeys-maps)" % VERSION
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 NOMINATIM_POLICY = "https://operations.osmfoundation.org/policies/nominatim/"
 # This server invites use "in any project". The busy main server, overpass-api.de,

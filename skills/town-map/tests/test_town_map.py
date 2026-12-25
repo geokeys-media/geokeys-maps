@@ -272,7 +272,7 @@ class Services(unittest.TestCase):
         self.assertIn('title="A \\"B\\""', tm.build_query(self.place, False))
 
     def test_user_agent_names_only_the_tool(self):
-        self.assertRegex(tm.USER_AGENT, r"^geokeys-town-map/[\d.]+$")
+        self.assertRegex(tm.USER_AGENT, r"^geokeys-town-map/[\d.]+ \(\+https://github\.com/geokeys-media/geokeys-maps\)$")
 
 
 class DamagedInput(unittest.TestCase):
