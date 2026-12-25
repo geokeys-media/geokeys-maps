@@ -12,7 +12,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
 
@@ -318,9 +317,10 @@ class CheckTest(unittest.TestCase):
         self.write("videos/one/data/big.csv", "id,name\n" + "123456,some place name here\n" * 340000)
         self.write("long.txt", "a" * 9_000_000)
         self.commit()
-        start = time.time()
+        # Processor time, not clock time, so a busy computer can't fail this.
+        start = sum(os.times()[:4])
         self.passes()
-        self.assertLess(time.time() - start, 20)
+        self.assertLess(sum(os.times()[:4]) - start, 20)
 
 
 if __name__ == "__main__":
